@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --prestige-black: #080808;
+  --prestige-white: #ffffff;
+  --prestige-burgundy: #8e001b;
+  --prestige-charcoal: #171717;
+  --prestige-gray: #f4f4f4;
+  --background: var(--prestige-gray);
+  --foreground: var(--prestige-black);
 }
 
 @theme inline {
@@ -12,15 +17,60 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  width: min(1200px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.section-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--prestige-burgundy);
+}
+
+.input-field {
+  width: 100%;
+  border: 1px solid rgba(8, 8, 8, 0.12);
+  border-radius: 0.9rem;
+  background: #fff;
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  color: var(--prestige-black);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: rgba(142, 0, 27, 0.7);
+  box-shadow: 0 0 0 4px rgba(142, 0, 27, 0.08);
+}
+
+textarea.input-field {
+  min-height: 150px;
+}
+
+::selection {
+  background: rgba(142, 0, 27, 0.18);
 }
