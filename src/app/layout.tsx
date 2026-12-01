@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   title: "Prestige Watch and Jewelry LLC",
   description:
     "Prestige Watch and Jewelry LLC provides professional watch repair, jewelry repair, battery replacement, and movement service with more than 25 years of experience.",
+  verification: {
+    google: "u-D8LRrCiNVpCM9FyFdUTYSk7gbZ0KAObNEz8ivDbyA",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
